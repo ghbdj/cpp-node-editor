@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Node Editor</title>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/litegraph.js/0.7.13/css/litegraph.css">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/litegraph.js/0.7.13/build/litegraph.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <div id="toolbar">
+        <button onclick="showNodeMenu(event)">➕ Добавить ноду (Список)</button>
+        <button onclick="createNewGroup()">📁 Создать группу</button>
+        <button onclick="openFunctionEditor()" style="background: #4a3b7d; border-color: #5c499c;">🔮 Создать функцию</button>
+        <button class="compile" onclick="generateCPP()">⚙️ Скомпилировать в C++</button>
+    </div>
+
+    <div id="editor-container">
+        <canvas id="mycanvas" width="1920" height="1080"></canvas>
+        <input type="text" id="custom-search-box" placeholder="Поиск нод... (Enter для создания)" style="display: none;" />
+    </div>
+
+    <div id="code-output-container">
+        <div id="code-output-header">💻 Сгенерированный код C++</div>
+        <pre id="code-output">// Скомпилируйте граф, чтобы увидеть код...</pre>
+    </div>
+
+    <div id="function-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Редактор функции</h2>
+                <input type="text" id="function-name-input" placeholder="Название функции (например, MyFunc)" value="MyFunc" />
+                <div class="modal-buttons">
+                    <button onclick="saveFunction()" class="compile">✔️ Создать ноду функции</button>
+                    <button onclick="closeFunctionEditor()" style="background: #7d3b3b; border-color: #9c4949;">❌ Отмена</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <canvas id="function-canvas" width="1200" height="600"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

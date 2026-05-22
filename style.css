@@ -1,0 +1,170 @@
+body { 
+    margin: 0; 
+    background-color: #242424; /* Цвет фона как в Blender */
+    color: #eee; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    overflow: hidden; 
+}
+
+#toolbar { 
+    padding: 10px 20px; 
+    background: #1c1c1c; 
+    display: flex; 
+    gap: 15px;
+    border-bottom: 2px solid #000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 10;
+    position: relative;
+}
+
+button { 
+    background: #3a3a3a; 
+    color: white; 
+    border: 1px solid #555; 
+    padding: 8px 16px; 
+    cursor: pointer; 
+    border-radius: 4px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover { 
+    background: #4e4e4e; 
+}
+
+button.compile { 
+    background: #2b5c3e; 
+    border-color: #3b7d54; 
+}
+
+button.compile:hover { 
+    background: #3b7d54; 
+}
+
+#editor-container { 
+    width: 100vw; 
+    height: calc(100vh - 250px); 
+}
+
+#code-output-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: #1e1e1e;
+    border-top: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+}
+
+#code-output-header { 
+    padding: 5px 15px; 
+    background: #2d2d30; 
+    font-weight: bold; 
+    border-bottom: 1px solid #000;
+}
+
+#code-output { 
+    flex-grow: 1;
+    padding: 15px; 
+    color: #d4d4d4; 
+    font-family: 'Courier New', Courier, monospace; 
+    overflow-y: auto; 
+    white-space: pre-wrap;
+    margin: 0;
+}
+
+#custom-search-box {
+    position: fixed;
+    z-index: 9999;
+    padding: 10px 15px;
+    width: 280px;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 2px solid #3b7d54;
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.6);
+    outline: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#custom-search-box::placeholder {
+    color: #777777;
+}
+
+/* ====================================================================
+   СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА (РЕДАКТОР ФУНКЦИЙ)
+   ==================================================================== */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #242424;
+    margin: 4vh auto;
+    padding: 15px;
+    border: 2px solid #3a3a3a;
+    width: 85vw;
+    height: 82vh;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #3a3a3a;
+    margin-bottom: 10px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #eee;
+}
+
+#function-name-input {
+    background: #1e1e1e;
+    border: 1px solid #555;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 250px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-body {
+    flex-grow: 1;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+#function-canvas {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+}
+
+/* Выносим контекстное меню LiteGraph на слой выше модального окна */
+.litecontextmenu {
+    z-index: 2000 !important;
+}
